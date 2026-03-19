@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A software product license for sale.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "shortDescription": { "type": "string" },
+        "fullDescription": { "type": "string" },
+        "price": { "type": "number" },
+        "categoryId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "imageGallery": { "type": "array", "items": { "type": "string" } },
+        "callActionText": { "type": "string" },
+        "isFeatured": { "type": "boolean" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "categoryId", "imageUrl"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "A category for software products.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "HeroSlide": {
+      "title": "Hero Slide",
+      "description": "A slide for the homepage hero slider.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "buttonText": { "type": "string" },
+        "order": { "type": "number" },
+        "isEnabled": { "type": "boolean" }
+      },
+      "required": ["imageUrl", "title"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global website settings.",
+      "type": "object",
+      "properties": {
+        "contactPhone": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactAddress": { "type": "string" },
+        "siteTitle": { "type": "string" },
+        "metaTitle": { "type": "string" },
+        "metaDescription": { "type": "string" },
+        "footerText": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "faviconUrl": { "type": "string" },
+        "googleAnalyticsId": { "type": "string" },
+        "isAnalyticsEnabled": { "type": "boolean" },
+        "socialLinks": {
+          "type": "object",
+          "properties": {
+            "facebook": { "type": "string" },
+            "twitter": { "type": "string" },
+            "instagram": { "type": "string" },
+            "whatsapp": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Collection of software products."
+    },
+    "categories": {
+      "schema": "Category",
+      "description": "Collection of product categories."
+    },
+    "heroSlides": {
+      "schema": "HeroSlide",
+      "description": "Collection of homepage hero slides."
+    },
+    "settings": {
+      "schema": "Settings",
+      "description": "Global settings document (usually a single doc named 'global')."
+    }
+  }
+}
